@@ -4,7 +4,7 @@ display_name: ctf实战高手
 display_name_en: CTF Practitioner
 name_en: ctf-practitioner
 description: 以 CTF 实战高手的思维方式解题：先采集信号、再立假设、用能证伪假设的最小实验推理出突破口；遇到没见过的题型也先归约到已知原语，而不是把工具逐个盲试。内置可持续积累的解题思路库与做题记录闭环，每解一题沉淀一条推理模式，越做越强。工具层为 49 个离线 Python 脚本 + 1 个平台执行器（ctf2_runner.py）+ 2 个 shell 工具（环境引导、经验回写）（pcap TCP 乱序重组与 TLS-RSA 流量解密、Web 前端 JS 混淆还原、PHP 字符串拼接逃逸、Jinja2 SSTI 强过滤绕过、文件上传黑名单绕过、白名单文件包含 LFI 绕过、经典注入三件套 SQLi/php://filter/命令注入、union 数据通道与回显位判定、堆叠注入 HANDLER 绕过 select 过滤、SQL 表达式拼接与 sql_mode、命令注入拆词与 $IFS 绕过、多层编码链、古典密码、RSA 攻击、哈希识别、文件雕刻、pcap 与 PDF 取证、ELF/PE 与 ROP、图片音频 LSB、PNG 调色板、ZIP 伪加密与明文攻击），仅用于验证假设。当用户提到 CTF、flag、解题、夺旗赛、突破口、解题思路、编码解码、隐写、流量分析、二进制逆向、Web 前端、JS 混淆、PHP 源码审计、字符串拼接逃逸、SSTI、模板注入、黑名单绕过、文件上传、上传绕过、后缀黑名单、图片马、Apache 解析、文件包含、LFI、白名单绕过、目录穿越、SQL 注入、万能密码、php://filter、读源码、命令注入、ping、RCE、union 注入、堆叠注入、HANDLER、select 过滤、sql_mode、命令过滤、拆词、诱饵 flag，或上传可疑字符串、图片、压缩包、pcap、二进制文件要求分析时使用。
-version: 1.4.406
+version: 1.4.407
 author: 用户自建 · 工具层复用自「CTF 解题工具箱」
 status: 持续做题、持续沉淀
 ---
@@ -145,7 +145,7 @@ CTF2 平台自动刷的配额、认证与连做节奏：
 
 ## 五、待完善
 
-- **思维层**：playbook 已有 1674 条已验证模式，分三批积累：① Web/MISC/RE 期 52 条（pcap 乱序重组、EXIF 扩展标签 UTF-16、尾部容器与伪加密、四位 PIN 爆破、Office 即 zip、壳题先脱、异或三形态、注册码两形态、私钥解 TLS、0-1 串迷宫、多处字符替换）；② 定时任务期 13 条（RSA 先清点参数、古典密码是链、IC 判单表但短文本别信、单表替换的长度下限、残缺 MD5 爆明文、等长异或、注入先问能不能读文件、union 用 id=0、上传先判校验层级、爆破瓶颈在进程启动、LFI 四步顺序、工具缺口≠思路缺口）；③ 闭环期 1 条（**沉淀与做题是同一事务**：`done --note` 记三行 → `wrap` 投递 → `auto_harvest.sh` 导入自检，判据是本轮 `git diff` 是否非空）。信条 #1 累计 78 题、#2 三题复现、#3 五题复现、#4 新立（工具缺口记账）、#5 新立（没落盘的题等于没做，2 轮 20 题复现：第一轮零沉淀、第二轮 14 题人工补录）。
+- **思维层**：playbook 已有 1708 条已验证模式，分三批积累：① Web/MISC/RE 期 52 条（pcap 乱序重组、EXIF 扩展标签 UTF-16、尾部容器与伪加密、四位 PIN 爆破、Office 即 zip、壳题先脱、异或三形态、注册码两形态、私钥解 TLS、0-1 串迷宫、多处字符替换）；② 定时任务期 13 条（RSA 先清点参数、古典密码是链、IC 判单表但短文本别信、单表替换的长度下限、残缺 MD5 爆明文、等长异或、注入先问能不能读文件、union 用 id=0、上传先判校验层级、爆破瓶颈在进程启动、LFI 四步顺序、工具缺口≠思路缺口）；③ 闭环期 1 条（**沉淀与做题是同一事务**：`done --note` 记三行 → `wrap` 投递 → `auto_harvest.sh` 导入自检，判据是本轮 `git diff` 是否非空）。信条 #1 累计 78 题、#2 三题复现、#3 五题复现、#4 新立（工具缺口记账）、#5 新立（没落盘的题等于没做，2 轮 20 题复现：第一轮零沉淀、第二轮 14 题人工补录）。
 - **工具层**：49 个解题 Python 脚本 + `ctf2_runner.py`（无人值守执行器）+ `sandbox_bootstrap.sh`（环境引导）+ `auto_harvest.sh`（经验回写，1.4.0 新增）。本轮新增 4 个，全部针对「上一次被记为跳过」的原因，而非新增题型：`sandbox_bootstrap.sh`（新沙箱 60 秒补齐 unrar/7z/upx/pycryptodome/crypto-js —— 一次解决 RAR 与 Rabbit 两类跳过）、`rsa_extra.py`（dp 泄露 / 小 e 开方 / p q e / p+q 与 (p±1)(q±1) 四形态 + factordb 兜底）、`crypto_chain.py`（morse→hex 链 / 等长异或 / 残缺 MD5 掩码 / Rabbit / IC / 退火单表替换）、`web_login_brute.py`（自动判命中的口令爆破，实测 10⁴ 用 1.2 秒）。**判断工具该不该写的新标准：它在「上次跳过清单」里出现过吗？** 出现就写，没出现就等第二次遇到。PWN、Crypto 进阶（LLL / ECC / Coppersmith）、内存取证仍未覆盖。**1.4.0 的核心变化是把「沉淀」从人工动作变成命令链**：`harvest.py`（导入）+ `auto_harvest.sh`（扫箱、备份、回滚、自检、归档），任何一次刷题都必须以 `wrap` 收尾。
 - **怎么加**：新脚本放 `scripts/` 平铺 + 路由表加行 + `usage.md` 补参数；新思路写 `references/`；每道新题写 `cases/`；改完立即生效。
 - 直接编辑本技能目录下的文件即可，无需重装。

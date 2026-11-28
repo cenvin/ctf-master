@@ -122,5 +122,137 @@
  "PCHAL-2026-2928": {
   "name": "[GYCTF2020]FlaskApp",
   "date": "20261128"
+ },
+ "PCHAL-2026-5149": {
+  "name": "[10.1.2 磁盘取证方法]磁盘取证",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2269": {
+  "name": "[NPUCTF2020]babyLCG",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2131": {
+  "name": "[BJDCTF2020]EasySearch",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2266": {
+  "name": "[NPUCTF2020]ReadlezPHP",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2260": {
+  "name": "[NPUCTF2020]ezinclude",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2261": {
+  "name": "[2022DASCTF X SU 三月春季挑战赛]What's In The Bits",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2262": {
+  "name": "[DASCTF 2024金秋十月]easy_xor",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2985": {
+  "name": "[GWCTF 2019]我有一个数据库",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2288": {
+  "name": "rc4",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2263": {
+  "name": "[HFCTF2021 Quals]Unsetme",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2264": {
+  "name": "[CISCN2019 华北赛区 Day1 Web1]Dropbox",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2265": {
+  "name": "[XDCTF 2015]filemanager",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2267": {
+  "name": "[WMCTF2020]Make PHP Great Again",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2268": {
+  "name": "[CISCN2019 华东南赛区]Double Secret",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2289": {
+  "name": "[2022DASCTF X SU 三月春季挑战赛]ezpop",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2290": {
+  "name": "[2021DASCTF July X CBCTF 4th]cat flag",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2291": {
+  "name": "[GKCTF 2021]easycms",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2292": {
+  "name": "[NCTF2019]SQLi",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2293": {
+  "name": "[NewStarCTF 公开赛赛道]Word-For-You",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2294": {
+  "name": "WEB1[简单]",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2295": {
+  "name": "N1AES",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2296": {
+  "name": "WEB4",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2297": {
+  "name": "WEB8[简单]",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2298": {
+  "name": "[CISCN2019 华东南赛区]Web11",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2299": {
+  "name": "EasyBypass",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2300": {
+  "name": "[Dest0g3 520迎新赛]funny_upload",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2301": {
+  "name": "[NewStarCTF 公开赛赛道]又一个SQL",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2302": {
+  "name": "[安洵杯 2019]iamthinking",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2303": {
+  "name": "[WUSTCTF2020]CV Maker",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2304": {
+  "name": "[b01lers2020]Space Noodles",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2305": {
+  "name": "[GYCTF2019]Ezsqli",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2306": {
+  "name": "[VNCTF2023]crypto_sign_in_2",
+  "date": "20261129"
+ },
+ "PCHAL-2026-2307": {
+  "name": "[RCTF 2019]Nextphp",
+  "date": "20261129"
  }
 }

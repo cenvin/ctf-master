@@ -14225,6 +14225,280 @@ index.php 读源码画过滤边界；用反引号命令替换 echo galf|rev 逆�
 - 来源：harvest 自动导入 PCHAL-2026-2928
 - 置信度：初见 1 次
 
+## 自动导入（20261129）
+
+### [10.1.2 磁盘取证方法]磁盘取证 · MISC
+- 信号：ext3 镜像，forensic_scan 扫出 KEY{} 与 .flag.txt.swp
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：debugfs rdump 提取全部文件，O7avZhikgKgbF/flag.txt 里是 base64
+- 反例 / 陷阱：mount 需要 loop 设备（本环境不可用），debugfs 是等价读取通道
+- 来源：harvest 自动导入 PCHAL-2026-5149
+- 置信度：初见 1 次
+
+### [NPUCTF2020]babyLCG · CRYPTO
+- 信号：附件给出 LCG 的 a/b/m 与 20 个 state>>64 的高位泄漏
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：用 fpylll 构造 HNP 嵌入格恢复低位 l0，再推 s21..s23 作 AES key/IV 解密
+- 反例 / 陷阱：索引要从 s1 起算；encrypt 的三次 next 对应 s21/s22/s23，偏移一位就解出乱码
+- 来源：harvest 自动导入 PCHAL-2026-2269
+- 置信度：初见 1 次
+
+### [BJDCTF2020]EasySearch · WEB
+- 信号：index.php.swp 泄露源码：md5(password) 前 6 位 6d0bc1，用户名写入 shtml
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：爆破得 byae0；用户名插 SSI <!--#exec cmd='...'-->，路径在 Url_is_here 响应头
+- 反例 / 陷阱：flag 不在 /flag 而在 /var/www/html/flag_<hash>，先 ls 再 cat
+- 来源：harvest 自动导入 PCHAL-2026-2131
+- 置信度：初见 1 次
+
+### [NPUCTF2020]ReadlezPHP · WEB
+- 信号：首页 time.php?source 给出反序列化 gadget：__destruct 调 $b($a)
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：序列化 b=assert 得代码执行；原题 flag 文件是诱饵，动态 flag 在 getenv('FLAG')
+- 反例 / 陷阱：assert 在 PHP7 能执行字符串代码；不要只交原题 flag，先看环境变量
+- 来源：harvest 自动导入 PCHAL-2026-2266
+- 置信度：初见 1 次
+
+### [NPUCTF2020]ezinclude · WEB
+- 信号：登录页提示 md5(secret.name)===pass，数组绕过与常见 secret 均无效
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：10 分钟规则跳过
+- 反例 / 陷阱：记账：缺 secret 线索，不硬撞
+- 来源：harvest 自动导入 PCHAL-2026-2260
+- 置信度：初见 1 次
+
+### [2022DASCTF X SU 三月春季挑战赛]What's In The Bits · MISC
+- 信号：sigrok .sr 解出 8 路逻辑电平，串口波特率 115200 解码结果无可读结构
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：10 分钟规则跳过
+- 反例 / 陷阱：记账：已确认通道与采样率，缺正确的串行协议假设
+- 来源：harvest 自动导入 PCHAL-2026-2261
+- 置信度：初见 1 次
+
+### [DASCTF 2024金秋十月]easy_xor · CRYPTO
+- 信号：Sage 脚本用 16x16 GF(2) 矩阵与 xor 链，输出给出 c/S/A
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：10 分钟规则跳过
+- 反例 / 陷阱：记账：需要先复现 Sage 矩阵运算，工具缺口非思路缺口
+- 来源：harvest 自动导入 PCHAL-2026-2262
+- 置信度：初见 1 次
+
+### [GWCTF 2019]我有一个数据库 · WEB
+- 信号：robots.txt 指向 phpinfo.php；页面是 phpMyAdmin 4.8.1 且 auth_type=config
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：CVE-2018-12613：target=db_sql.php%253f/../../../../../flag 直接读动态 flag
+- 反例 / 陷阱：%253f 需要原样发（不要二次 urlencode）；../ 数量从 /etc/passwd 校准
+- 来源：harvest 自动导入 PCHAL-2026-2985
+- 置信度：初见 1 次
+
+### rc4 · REVERSE
+- 信号：ELF 未去符号，strings 里 N3CTFYESH 疑似密钥
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：objdump 反汇编 main：movabs 0x534559465443334e 实际是 8 字节 N3CTFYES，末位 H 是相邻数据；解密 .data 0x404080 的 38 字节得 flag
+- 反例 / 陷阱：strings 会把相邻字节拼进可见串，密钥长度必须以 init 的 edx=8 为准
+- 来源：harvest 自动导入 PCHAL-2026-2288
+- 置信度：初见 1 次
+
+### [HFCTF2021 Quals]Unsetme · WEB
+- 信号：index.php 给源码：$a=$_GET['a']; unset($f3->$a) 触发 F3 的 __unset
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未找到可控的 eval 入口，10 分钟规则跳过
+- 反例 / 陷阱：记账：框架层 gadget 需要通读 base.php，不在线盲试
+- 来源：harvest 自动导入 PCHAL-2026-2263
+- 置信度：初见 1 次
+
+### [CISCN2019 华北赛区 Day1 Web1]Dropbox · WEB
+- 信号：注册登录后有 upload/download/delete，download.php 用 POST filename
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：路径穿越与常见注入均未命中，10 分钟规则跳过
+- 反例 / 陷阱：记账：先上传样本确认文件存放路径再谈任意读
+- 来源：harvest 自动导入 PCHAL-2026-2264
+- 置信度：初见 1 次
+
+### [XDCTF 2015]filemanager · WEB
+- 信号：rename.php 的 oldname/newname 去掉扩展名；newname 支持 ../ 写文件
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未找到读 flag 的入口，10 分钟规则跳过
+- 反例 / 陷阱：记账：只验证写方向，读方向还需要新观察层
+- 来源：harvest 自动导入 PCHAL-2026-2265
+- 置信度：初见 1 次
+
+### [WMCTF2020]Make PHP Great Again · WEB
+- 信号：源码只有 require_once('flag.php') 与 require_once($_GET['file'])
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：php://filter 可读 /etc/passwd，但已 include 的 PHP 文件被 once 机制跳过，10 分钟规则跳过
+- 反例 / 陷阱：记账：require_once 去重是核心障碍，下次从改变 once 标识入手
+- 来源：harvest 自动导入 PCHAL-2026-2267
+- 置信度：初见 1 次
+
+### [CISCN2019 华东南赛区]Double Secret · WEB
+- 信号：首页只有 Welcome To Find Secret，无参数与源码泄露
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：10 分钟规则跳过
+- 反例 / 陷阱：记账：缺少观察面，不猜
+- 来源：harvest 自动导入 PCHAL-2026-2268
+- 置信度：初见 1 次
+
+### [2022DASCTF X SU 三月春季挑战赛]ezpop · WEB
+- 信号：首页给出完整 POP 链源码，POST cmd 反序列化
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：序列化 fin→what→fin→crow→fin→mix，m1 以换行开头跳出 eval('#')；flag 在 H0mvz850F.php 的 PHP 注释里，普通输出看不到，需 bin2hex
+- 反例 / 陷阱：flag 在注释时 file_get_contents 的回显会被前面的文字盖住，hex 输出最稳
+- 来源：harvest 自动导入 PCHAL-2026-2289
+- 置信度：初见 1 次
+
+### [2021DASCTF July X CBCTF 4th]cat flag · WEB
+- 信号：源码：cmd 不能含 flag，escapeshellarg 后拼进 cat
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：escapeshellarg 让通配符失效；未找到无 flag 字串的读取路径，10 分钟规则跳过
+- 反例 / 陷阱：记账：单引号包裹意味着 glob 不展开，别再试通配符
+- 来源：harvest 自动导入 PCHAL-2026-2290
+- 置信度：初见 1 次
+
+### [GKCTF 2021]easycms · WEB
+- 信号：页面是蝉知 CMS 7.7 默认首页
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未找到已知入口，10 分钟规则跳过
+- 反例 / 陷阱：记账：CMS 版本已知，下次从公开 CVE 或后台路径入手
+- 来源：harvest 自动导入 PCHAL-2026-2291
+- 置信度：初见 1 次
+
+### [NCTF2019]SQLi · WEB
+- 信号：页面直接回显 SQL 语句；username/passwd 中的单引号触发 hacker
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：反斜杠可吃掉 username 的引号，但 passwd 的引号仍被 WAF 拦，10 分钟规则跳过
+- 反例 / 陷阱：记账：WAF 对两个参数都查引号，需要无引号注入通道
+- 来源：harvest 自动导入 PCHAL-2026-2292
+- 置信度：初见 1 次
+
+### [NewStarCTF 公开赛赛道]Word-For-You · WEB
+- 信号：comments.php name 参数经典 SQL 注入
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：1' or 1=1# 一次 dump 所有留言，f1ag_is_here 的留言里就是 flag
+- 反例 / 陷阱：二代题用 error-based + substr 分段，别把两代的解法混用
+- 来源：harvest 自动导入 PCHAL-2026-2293
+- 置信度：初见 1 次
+
+### WEB1[简单] · WEB
+- 信号：GET/POST + md5 弱比较 + 反序列化三重门槛
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：md51=240610708、md52=QNKCDZO 让 md5 0e 弱相等；BUU 对象 input 用 R:2 引用 correct 同一 zval
+- 反例 / 陷阱：R:2 指第二个属性值，引用让 __destruct 里重新赋值的 correct 同步到 input
+- 来源：harvest 自动导入 PCHAL-2026-2294
+- 置信度：初见 1 次
+
+### 00-F12 · WEB
+- 信号：前端 flappy bird 游戏，源码 JS 可见
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：score>300 分支硬编码 flag，静态读 JS 即可，无需玩游戏
+- 反例 / 陷阱：前端游戏题先 grep 源码里的 flag/score 分支
+- 来源：harvest 自动导入 PCHAL-2026-2295
+- 置信度：初见 1 次
+
+### WEB4 · WEB
+- 信号：?ip= 参数 ping，| 可命令执行，空格/flag/*/? 被拦
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：echo galf|rev 造出 flag 字符串 + $IFS 代替空格，cat flag.php
+- 反例 / 陷阱：与 Ping Ping Ping 同型顺序正则，复用等价于字典的构造思路
+- 来源：harvest 自动导入 PCHAL-2026-2296
+- 置信度：初见 1 次
+
+### WEB8[简单] · WEB
+- 信号：filter() 把 secure 替换为 secured（长度 +1），再 serialize/unserialize
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：username='secure'*31 + 注入序列化片段，长度差让解析器读到 password=hacker
+- 反例 / 陷阱：注入串长度必须等于 secure 重复次数，长度算错就 parse 失败
+- 来源：harvest 自动导入 PCHAL-2026-2297
+- 置信度：初见 1 次
+
+### [CISCN2019 华东南赛区]Web11 · WEB
+- 信号：页面底部 Build With Smarty，XFF 渲染进模板
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：{7*7}=49 确认 SSTI；{if system('cat /flag')}{/if} 直接拿 flag
+- 反例 / 陷阱：Smarty 的 {if} 标签能承载 expression，比 {php} 更通用
+- 来源：harvest 自动导入 PCHAL-2026-2298
+- 置信度：初见 1 次
+
+### EasyBypass · WEB
+- 信号：file '$comm1' '$comm2'，两个参数各有黑名单
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：-f 读文件列表未产生回显，10 分钟规则跳过
+- 反例 / 陷阱：记账：file 的错误输出走 stderr，PHP system 不一定带回来
+- 来源：harvest 自动导入 PCHAL-2026-2299
+- 置信度：初见 1 次
+
+### [Dest0g3 520迎新赛]funny_upload · WEB
+- 信号：前端后缀白名单 + 服务端内容检查；<script language=php> 可绕过内容检查上传
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：上传后的 .gif 不被 Apache 解析；未拿到执行入口，10 分钟规则跳过
+- 反例 / 陷阱：记账：内容检查可绕不等于 getshell，还需解析规则
+- 来源：harvest 自动导入 PCHAL-2026-2300
+- 置信度：初见 1 次
+
+### N1AES · CRYPTO
+- 信号：题面给出完整自定义 AES 源码与密钥 THEAESPARTN1BOOK 和密文
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：移植到 Python3，求 modified MixColumns 矩阵的 GF 逆矩阵，逆 shift/sub/add round key 解密
+- 反例 / 陷阱：xtime 用的是 ^99 而非标准 ^0x1b，必须按题面复现，不能套标准 AES
+- 来源：harvest 自动导入 PCHAL-2026-2295
+- 置信度：初见 1 次
+
+### [NewStarCTF 公开赛赛道]又一个SQL · WEB
+- 信号：首页提示 NewCTFer，comments.php name 参数
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：引号后的 SQL 片段一律被 WAF 拦，10 分钟规则跳过
+- 反例 / 陷阱：记账：一代直接 or 1=1，二代 error-based，这题是第三种过滤
+- 来源：harvest 自动导入 PCHAL-2026-2301
+- 置信度：初见 1 次
+
+### [安洵杯 2019]iamthinking · WEB
+- 信号：/public/ 只有一张图片，其余 403/404
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未找到入口，10 分钟规则跳过
+- 反例 / 陷阱：记账：静态站点信息量太低，换题
+- 来源：harvest 自动导入 PCHAL-2026-2302
+- 置信度：初见 1 次
+
+### [WUSTCTF2020]CV Maker · WEB
+- 信号：注册表单 Name/Age/Email/Number/Password，响应有 mysqli_set_charset 警告
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：注入无回显差异，10 分钟规则跳过
+- 反例 / 陷阱：记账：警告泄露路径但无数据面
+- 来源：harvest 自动导入 PCHAL-2026-2303
+- 置信度：初见 1 次
+
+### [b01lers2020]Space Noodles · WEB
+- 信号：仅 POST，返回一段混乱的伪 XML/文本
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：常见 XML 实体注入未命中，10 分钟规则跳过
+- 反例 / 陷阱：记账：先弄清响应语义再构造实体
+- 来源：harvest 自动导入 PCHAL-2026-2304
+- 置信度：初见 1 次
+
+### [GYCTF2019]Ezsqli · WEB
+- 信号：POST id，布尔文案 Nu1L/Error，^ 可构造布尔通道
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未在 10 分钟内确定表结构，跳过
+- 反例 / 陷阱：记账：错误文案与真条件易混淆，先校准真值映射
+- 来源：harvest 自动导入 PCHAL-2026-2305
+- 置信度：初见 1 次
+
+### [VNCTF2023]crypto_sign_in_2 · CRYPTO
+- 信号：题目给的 special.sbox 实测是 GF(2) 上的仿射变换：s[a^b]==s[a]^s[b]^s[0]
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：整个 ToyCBC 变成仿射函数 E(X)=A·X^b；用零密钥求 A 的 128 列，借已知 noise/enc2 对求 b，逆 A 后 CBC 解出 flag
+- 反例 / 陷阱：noise 有随机 padding，已知对只能取第二块；第一块的 IV 要从解出的 X0 反推
+- 来源：harvest 自动导入 PCHAL-2026-2306
+- 置信度：初见 1 次
+
+### [RCTF 2019]Nextphp · WEB
+- 信号：index.php 直接 eval($_GET['a'])，但 open_basedir=/var/www/html 且 disable_functions 包含 system/curl 写入类
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：FLAG 环境变量是 not_flag，Web 目录只有 index.php/preload.php；10 分钟规则跳过
+- 反例 / 陷阱：记账：eval 到手不等于 getshell，open_basedir 是下一道门
+- 来源：harvest 自动导入 PCHAL-2026-2307
+- 置信度：初见 1 次
+
 ## 待填充槽位（解出对应题目后补成正式条目）
 
 | 题型 | 槽位 | 状态 |
