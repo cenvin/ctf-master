@@ -1,0 +1,126 @@
+{
+ "PCHAL-2026-1362": {
+  "name": "[BJDCTF2020]The mystery of ip",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5041": {
+  "name": "SSTI",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5040": {
+  "name": "Python里的SSRF",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5038": {
+  "name": "文件上传",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5076": {
+  "name": "[1.4.7 案例解析]BUU BURP COURSE 1",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5077": {
+  "name": "[2.3.4 案例解析][BJDCTF2020]Mark loves cat",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5081": {
+  "name": "[3.1.6 案例解析][GXYCTF2019]Ping Ping Ping",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5143": {
+  "name": "[9.3.2 webshell混淆流量分析]webshell流量分析",
+  "date": "20261128"
+ },
+ "PCHAL-2026-2937": {
+  "name": "[NewStarCTF 2023 公开赛道]medium_sql",
+  "date": "20261128"
+ },
+ "PCHAL-2026-2935": {
+  "name": "[NewStarCTF 公开赛赛道]HTTP",
+  "date": "20261128"
+ },
+ "PCHAL-2026-2147": {
+  "name": "[pasecactf_2019]flask_ssti",
+  "date": "20261128"
+ },
+ "PCHAL-2026-1235": {
+  "name": "[SCTF2019]Flag Shop",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5044": {
+  "name": "逻辑漏洞",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5036": {
+  "name": "死亡ping命令",
+  "date": "20261128"
+ },
+ "PCHAL-2026-1317": {
+  "name": "[极客大挑战 2019]Http",
+  "date": "20261128"
+ },
+ "PCHAL-2026-1360": {
+  "name": "[2.3.4 案例解析][BJDCTF2020]Mark loves cat",
+  "date": "20261128"
+ },
+ "PCHAL-2026-1485": {
+  "name": "[网鼎杯 2020 朱雀组]Nmap",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5031": {
+  "name": "SQL注入-2",
+  "date": "20261128"
+ },
+ "PCHAL-2026-2939": {
+  "name": "[CISCN2019 华北赛区 Day1 Web2]ikun",
+  "date": "20261128"
+ },
+ "PCHAL-2026-0040": {
+  "name": "[强网杯 2019]Upload",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5467": {
+  "name": "[PHPMYADMIN]CVE-2018-12613",
+  "date": "20261128"
+ },
+ "PCHAL-2026-2934": {
+  "name": "[NewStarCTF 公开赛赛道]BabySSTI_Three",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5142": {
+  "name": "[NewStarCTF]So Baby RCE Again",
+  "date": "20261128"
+ },
+ "PCHAL-2026-3799": {
+  "name": "[GYCTF2019]StrongestMind",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5243": {
+  "name": "[3.2.6 案例解析][CISCN2019 华北赛区 Day2 Web1]Hack World",
+  "date": "20261128"
+ },
+ "PCHAL-2026-2932": {
+  "name": "[NewStarCTF 公开赛赛道]NotPHP",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5146": {
+  "name": "[NewStarCTF 公开赛赛道]Word-For-You(2 Gen)",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5501": {
+  "name": "[NewStarCTF 公开赛赛道]ezAPI",
+  "date": "20261128"
+ },
+ "PCHAL-2026-0050": {
+  "name": "[RCTF2015]EasySQL",
+  "date": "20261128"
+ },
+ "PCHAL-2026-5154": {
+  "name": "[34C3CTF 2017]urlstorage",
+  "date": "20261128"
+ },
+ "PCHAL-2026-2928": {
+  "name": "[GYCTF2020]FlaskApp",
+  "date": "20261128"
+ }
+}

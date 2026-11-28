@@ -13958,6 +13958,273 @@
 - 来源：harvest 自动导入 PCHAL-2026-5489
 - 置信度：初见 1 次
 
+## 自动导入（20261128）
+
+### [BJDCTF2020]The mystery of ip · WEB
+- 信号：flag.php 把客户端 IP 原样渲染进 Smarty 模板；X-Forwarded-For: {{7*7}} 回显 49 确认 SSTI
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：X-Forwarded-For: {{system('cat /flag')}} 直接读动态 flag，一次提交通过
+- 反例 / 陷阱：X-Real-IP 不生效，只有 X-Forwarded-For/Client-IP 进模板；先确认模板渲染再上命令，别先扫 payload 字典
+- 来源：harvest 自动导入 PCHAL-2026-1362
+- 置信度：初见 1 次
+
+### SSTI · WEB
+- 信号：GET password 参数原样回显；{{7*7}}→49 且 {{config}} 完整打印，确认 Jinja2 SSTI
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：lipsum.__globals__['os'].environ['FLAG'] 直接读平台注入的环境变量 flag
+- 反例 / 陷阱：/flag 文件不存在/不可读，popen('cat /flag') 空；动态 flag 放在容器环境变量 FLAG 里，先枚举 environ 比猜文件路径快
+- 来源：harvest 自动导入 PCHAL-2026-5041
+- 置信度：初见 1 次
+
+### Python里的SSRF · WEB
+- 信号：题面明确要访问容器内 8000 端口 /api/internal/secret；url 参数会真实发起请求并回显响应
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：黑名单按解析后 IP 拦 127.0.0.1（十进制/八进制/hex/域名全拦），但 127.0.0.2:8000 未被拦且服务监听 0.0.0.0
+- 反例 / 陷阱：用 127.0.0.2 替代 127.0.0.1 绕黑名单；原题 flag 为 n1book{...}，平台照样接受
+- 来源：harvest 自动导入 PCHAL-2026-5040
+- 置信度：初见 1 次
+
+### 文件上传 · WEB
+- 信号：首页 show_source 直接泄露上传源码：允许 zip，PclZip 解压到 upload/<md5>，check_dir 只清理 upload/ 下非图片后缀
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：zip 内放 ../../.htaccess(AddType php .png)+../../shell.png 逃出被扫描目录，system(env) 读 FLAG
+- 反例 / 陷阱：黑名单只守 upload/，PclZip 不防路径穿越；先读源码再决定绕过，不要盲试后缀
+- 来源：harvest 自动导入 PCHAL-2026-5038
+- 置信度：初见 1 次
+
+### [1.4.7 案例解析]BUU BURP COURSE 1 · WEB
+- 信号：首页只回「只能本地访问」；逐个试来源头，X-Real-IP: 127.0.0.1 唯一放行并暴露登录表单
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：表单 value 里直接给 admin 密码，POST 即返回动态 flag
+- 反例 / 陷阱：XFF/Client-IP 等被网关覆盖，逐个验证哪个头真正进入 PHP 判断，别一次全塞
+- 来源：harvest 自动导入 PCHAL-2026-5076
+- 置信度：初见 1 次
+
+### [2.3.4 案例解析][BJDCTF2020]Mark loves cat · WEB
+- 信号：页面底部输出 dog；库命中变量覆盖套路，?yds=flag 是最小验证
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：GET ?yds=flag 覆盖内部变量，</html> 之后出现动态 flag
+- 反例 / 陷阱：flag 在 HTML 结束标签之后，用 sed 去标签会误删；先 tail 看原始字节尾
+- 来源：harvest 自动导入 PCHAL-2026-5077
+- 置信度：初见 1 次
+
+### [2.3.4 案例解析][BJDCTF2020]Mark loves cat · WEB
+- 信号：页面底部输出 dog；库命中变量覆盖套路，?yds=flag 是最小验证
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：GET ?yds=flag 覆盖内部变量，</html> 之后出现动态 flag
+- 反例 / 陷阱：flag 在 HTML 结束标签之后，用 sed 去标签会误删；先 tail 看原始字节尾
+- 来源：harvest 自动导入 PCHAL-2026-5077
+- 置信度：初见 1 次
+
+## 自动导入（20261128）
+
+### [3.1.6 案例解析][GXYCTF2019]Ping Ping Ping · WEB
+- 信号：ip 参数命令注入；| 可用，空格/斜杠/星号被拦，且正则按 f-l-a-g 顺序检测
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：先 cat 	
+index.php 读源码画过滤边界；用反引号命令替换 echo galf|rev 逆序造出 flag 字符串再 cat
+- 反例 / 陷阱：顺序正则只约束字符顺序，把尾字符前置即可；pipeline 里变量赋值在子 shell 不保留，别用 a=g 拆分
+- 来源：harvest 自动导入 PCHAL-2026-5081
+- 置信度：初见 1 次
+
+### [9.3.2 webshell混淆流量分析]webshell流量分析 · WEB
+- 信号：附件 pcapng 里是菜刀 webshell 流量，action 参数 base64 解码后是列目录/读文件命令
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：从流里雕刻出加密 hello.zip；上传的 6666.jpg 用图片查看直接读出明文密码 Th1s_1s_p4sswd_!!!
+- 反例 / 陷阱：pcapng 需先转 pcap；压缩包的注释只是提示不是密码，密码藏在上传图片的视觉层
+- 来源：harvest 自动导入 PCHAL-2026-5143
+- 置信度：初见 1 次
+
+### [NewStarCTF 2023 公开赛道]medium_sql · WEB
+- 信号：id 参数可注入；用不存在的 id 加 || (条件) 得到布尔通道：真回显 TMP0919 行，假回显 id not exists
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：WAF 大小写敏感：SeLeCt/FrOm 可过，union/ord/substr/ascii 被拦；用 hex(mid(...))>'XX' 二分读出 ctf.here_is_flag.flag
+- 反例 / 陷阱：先画过滤边界再选函数；ascii/ord 被拦不代表盲注不可行，hex+字符串比较是等价通道
+- 来源：harvest 自动导入 PCHAL-2026-2937
+- 置信度：初见 1 次
+
+## 自动导入（20261128）
+
+### [NewStarCTF 公开赛赛道]HTTP · WEB
+- 信号：GET name=flag 在注释里给出 key；POST key 后提示不是 admin
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：Cookie user=admin + GET name=flag + POST key=ctfisgood 直接得到 flag
+- 反例 / 陷阱：分段提示要按 GET→POST→Cookie 顺序读，别只换一个参数
+- 来源：harvest 自动导入 PCHAL-2026-2935
+- 置信度：初见 1 次
+
+### [pasecactf_2019]flask_ssti · WEB
+- 信号：nickname 回显进 Jinja2 模板；{{7*7}}=49；过滤 . _ 单引号
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：用 \x5f 转义经 attr() 构造 __globals__ 拿到 os；读 /app/app?py 得到 XOR 编码逻辑，本地还原 config[flag]
+- 反例 / 陷阱：decode 函数是 x ^ line[x] ^ key[::-1][x] ^ key2[x]，漏掉索引 x 会得到近似但错误的 flag
+- 来源：harvest 自动导入 PCHAL-2026-2147
+- 置信度：初见 1 次
+
+## 自动导入（20261128）
+
+### [SCTF2019]Flag Shop · WEB
+- 信号：登录给 JWT，jkl=20，商品价 1e27，POST /shop 报 no enough jkl
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未突破：1-4 位口令与常见 secret 均无法伪造 JWT，none 算法 500
+- 反例 / 陷阱：记账：不是工具缺口，是 secret 缺口；10 分钟规则下先 pass
+- 来源：harvest 自动导入 PCHAL-2026-1235
+- 置信度：初见 1 次
+
+### 逻辑漏洞 · WEB
+- 信号：商城登录存在引号即登出的 fail-open SQLi；权限/金额逻辑异常
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：时间盲注响应噪声大（同条件 0.24s~2.3s 波动），二分不可靠；10 分钟规则跳过
+- 反例 / 陷阱：记账：响应时延噪声大时别硬做盲注，先记排除依据
+- 来源：harvest 自动导入 PCHAL-2026-5044
+- 置信度：初见 1 次
+
+### 死亡ping命令 · WEB
+- 信号：ping.php 过滤大量特殊字符，只留字母数字空格/.,?<>=
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：换行/重定向无法产生回显，10 分钟内未找到命令外带通道
+- 反例 / 陷阱：记账：过滤表已画清，缺的是无回显场景下的外带手法
+- 来源：harvest 自动导入 PCHAL-2026-5036
+- 置信度：初见 1 次
+
+### [极客大挑战 2019]Http · WEB
+- 信号：Secret.php 三层 header：Referer+UA 已过，第三层 only-read-locally
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：XFF/X-Real-IP/Client-IP/Forwarded/CF 等全被平台网关覆盖
+- 反例 / 陷阱：记账：环境不可达（网关 realip），继续换头无效
+- 来源：harvest 自动导入 PCHAL-2026-1317
+- 置信度：初见 1 次
+
+### [2.3.4 案例解析][BJDCTF2020]Mark loves cat · WEB
+- 信号：页面底部 dog；库命中变量覆盖
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：GET ?yds=flag 覆盖变量，</html> 后出现动态 flag
+- 反例 / 陷阱：flag 在 HTML 结束标签之后，tail 原始响应才看得到
+- 来源：harvest 自动导入 PCHAL-2026-1360
+- 置信度：初见 1 次
+
+### [网鼎杯 2020 朱雀组]Nmap · WEB
+- 信号：库多条同卡点：host 注入 nmap 选项，flag 在 /flag，结果走 XML 解析
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：本轮按 10 分钟规则未启动
+- 反例 / 陷阱：记账：历史 10+ 条卡同一处，先跳过避免重复
+- 来源：harvest 自动导入 PCHAL-2026-1485
+- 置信度：初见 1 次
+
+### SQL注入-2 · WEB
+- 信号：login.php?tips=1 报错注入可用，能读 database()=note 与版本
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：WAF 拦 from 关键字，大小写与注释变体均不过
+- 反例 / 陷阱：记账：报错通道可用但表枚举被 from 拦住，需要等价读取接口
+- 来源：harvest 自动导入 PCHAL-2026-5031
+- 置信度：初见 1 次
+
+### [CISCN2019 华北赛区 Day1 Web2]ikun · WEB
+- 信号：JWT 弱口令 1Kun 可伪造 admin，余额 9999
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未定位到 lv6 商品与购买链，10 分钟规则跳过
+- 反例 / 陷阱：记账：先确认商品再研究价格篡改，别先钻 JWT
+- 来源：harvest 自动导入 PCHAL-2026-2939
+- 置信度：初见 1 次
+
+### [强网杯 2019]Upload · WEB
+- 信号：注册登录成功，user Cookie 是 base64 序列化数组（img 字段 N）
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：上传入口 /web/upload 始终 302 且 img 未更新，改 Cookie img 也无回显
+- 反例 / 陷阱：记账：上传链路未打通时不要直接伪造 img 字段
+- 来源：harvest 自动导入 PCHAL-2026-0040
+- 置信度：初见 1 次
+
+### [PHPMYADMIN]CVE-2018-12613 · WEB
+- 信号：库记录 LFI 可读 /etc/passwd 但 environ 被清、OUTFILE 被 secure_file_priv 阻断
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：本轮按 10 分钟规则跳过
+- 反例 / 陷阱：记账：历史已 8 条同卡点，再投入前需新突破口
+- 来源：harvest 自动导入 PCHAL-2026-5467
+- 置信度：初见 1 次
+
+### [NewStarCTF 公开赛赛道]BabySSTI_Three · WEB
+- 信号：{{7*7}}=49 确认 SSTI；WAF 拦下划线 双引号 + ~ globals 等词
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：用 \xNN 全部转义属性名，经 lipsum globals builtins import os 读 /flag_in_h3r3_52daad
+- 反例 / 陷阱：把每个属性名逐字符转义可绕过关键字黑名单
+- 来源：harvest 自动导入 PCHAL-2026-2934
+- 置信度：初见 1 次
+
+### [NewStarCTF]So Baby RCE Again · WEB
+- 信号：cmd 参数 shell_exec 执行但无回显；过滤仅 bash|curl
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：重定向 ls 到 Web 目录列目录，发现 /ffll444aaggg，再重定向 cat 到 out2.txt 读取
+- 反例 / 陷阱：无回显 RCE 的第一选择是写 Web 目录再 HTTP 取回
+- 来源：harvest 自动导入 PCHAL-2026-5142
+- 置信度：初见 1 次
+
+### [GYCTF2019]StrongestMind · WEB
+- 信号：首页是逐题算术计算器，提示第 1000 次给 flag
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：单 session 正则提取算式，POST answer 连答 1000 次，bingo 页给出 flag
+- 反例 / 陷阱：别手算，先写循环；每次响应都要重新提取新算式
+- 来源：harvest 自动导入 PCHAL-2026-3799
+- 置信度：初见 1 次
+
+### [3.2.6 案例解析][CISCN2019 华北赛区 Day2 Web1]Hack World · WEB
+- 信号：POST id 有 Hello/Error 两种文案；or/and/union/带空格 select 被拦
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：用 ^ 构造布尔通道（1^真=0→Error，1^假=1→Hello）；select(flag)from(flag) 无空格绕过；ascii(substr()) 二分
+- 反例 / 陷阱：先定真值对应哪种文案，否则整条二分会反；库里已有同型布尔通道条目可复用
+- 来源：harvest 自动导入 PCHAL-2026-5243
+- 置信度：初见 1 次
+
+### [NewStarCTF 公开赛赛道]NotPHP · WEB
+- 信号：源码四段门槛：data 伪协议、md5 数组相等、is_numeric/intval 差、eval 前缀 #
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：data://text/plain 满足 file_get_contents；key1[]/key2[] 让 md5 同 null；num=2077a；cmd 以换行跳出 # 注释
+- 反例 / 陷阱：eval 拼接的 # 不是死路，换行即可让后续代码进入执行体
+- 来源：harvest 自动导入 PCHAL-2026-2932
+- 置信度：初见 1 次
+
+### [NewStarCTF 公开赛赛道]Word-For-You(2 Gen) · WEB
+- 信号：comments.php?name 报错注入可回显 XPATH syntax error
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：information_schema 列出 wfy.wfy_comments，group_concat 分段 substr 读出隐藏留言中的 flag
+- 反例 / 陷阱：updatexml 单次只回 30 字符，长串必须分段 substr 拼
+- 来源：harvest 自动导入 PCHAL-2026-5146
+- 置信度：初见 1 次
+
+### [NewStarCTF 公开赛赛道]ezAPI · WEB
+- 信号：POST id 仅数字通过，非数字回 Hacker! Only Number!；调试对象 users_user_by_pk
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未找到 API 函数名注入入口，10 分钟规则跳过
+- 反例 / 陷阱：记账：调试信息暴露了 API 结构，下次从 users_user_by_pk 这类命名继续推
+- 来源：harvest 自动导入 PCHAL-2026-5501
+- 置信度：初见 1 次
+
+### [RCTF2015]EasySQL · WEB
+- 信号：注册要求 email 为纯数字；登录后 index.php?title= 决定诗歌内容
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未突破 title 处过滤，10 分钟规则跳过
+- 反例 / 陷阱：记账：注册成功但 title 参数无回显差异，需要新观察层
+- 来源：harvest 自动导入 PCHAL-2026-0050
+- 置信度：初见 1 次
+
+### [34C3CTF 2017]urlstorage · WEB
+- 信号：登录后可拿非管理员 flag；contact 页需验证码 + PoW + 管理员 3 秒访问
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：未解 PoW/SSRF 链，10 分钟规则跳过
+- 反例 / 陷阱：记账：原题 flag 不等于平台 flag，必须完成 admin 链
+- 来源：harvest 自动导入 PCHAL-2026-5154
+- 置信度：初见 1 次
+
+## 自动导入（20261128）
+
+### [GYCTF2020]FlaskApp · WEB
+- 信号：base64 解密结果进入 Jinja2 模板；{{config}} 可回显，双引号/部分关键字被拦
+- 推理链：（待补：信号 → 考点假设 → 为什么是它）
+- 突破口：用 \xNN 转义属性名经 attr() 拿到 config.__init__.__globals__['__builtins__']['open']，读 os.listdir('/') 发现的 /this_is_the_flag.txt
+- 反例 / 陷阱：FLAG 环境变量是 not_flag 诱饵；popen 被 WAF 拦时改走 builtins.open
+- 来源：harvest 自动导入 PCHAL-2026-2928
+- 置信度：初见 1 次
+
 ## 待填充槽位（解出对应题目后补成正式条目）
 
 | 题型 | 槽位 | 状态 |
