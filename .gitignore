@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 解题中间产物（附件、逐帧、密钥流等）
+*.bin
+*_frames/
+*.jsonl
+*.log
+.done/
+
+# 打包与临时文件
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+/tmp/
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+*.swp
